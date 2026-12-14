@@ -1,14 +1,29 @@
 # Rendix — Income & Invoice Tracker
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Landing page estática para vender o template Excel “Freelancer Income & Invoice Tracker”.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## Arquitetura
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+Este projeto é deliberadamente **frontend-only**. Não utiliza Netlify, Express, tRPC,
+Drizzle, MySQL, base de dados, autenticação ou endpoints `/api`. O checkout é um link
+externo configurado através de `VITE_CHECKOUT_URL` quando a venda estiver pronta.
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## Desenvolvimento e build
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+```bash
+pnpm install
+pnpm dev:static
+pnpm check
+pnpm build:static
+```
+
+O build final é criado em `dist/public/` e pode ser publicado diretamente no Cloudflare
+Pages. No Cloudflare Pages, use:
+
+- **Production branch:** `main`
+- **Build command:** `pnpm build:static`
+- **Build output directory:** `dist/public`
+- **Node version:** 20 ou superior
+
+O ficheiro `client/public/_redirects` mantém as rotas `/privacidade` e `/termos` a funcionar
+numa SPA estática. O workbook e o checklist de checkout encontram-se na raiz do repositório.
